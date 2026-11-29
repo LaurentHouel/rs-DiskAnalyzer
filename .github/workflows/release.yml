@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            dpkg-dev flatpak flatpak-builder \
+            dpkg-dev flatpak flatpak-builder snapd squashfs-tools \
             libxkbcommon-dev libwayland-dev libxcb1-dev libgl1-mesa-dev
           sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           sudo flatpak install --system --assumeyes --noninteractive flathub \

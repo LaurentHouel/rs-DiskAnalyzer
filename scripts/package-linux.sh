@@ -67,6 +67,26 @@ Description: Visualize disk usage with a treemap and rings chart
 CONTROL
 dpkg-deb --build --root-owner-group "$deb_root" "$OUTPUT/$NAME.deb"
 
+snap_root="$STAGING/snap"
+mkdir -p "$snap_root/bin" "$snap_root/meta/gui"
+install -m 755 "$BINARY" "$snap_root/bin/rs-disk-analyzer"
+install -m 644 "$ROOT/packaging/linux/rs-disk-analyzer.desktop" \
+  "$snap_root/meta/gui/rs-disk-analyzer.desktop"
+install -m 644 "$ROOT/assets/icon-256.png" "$snap_root/meta/gui/rs-disk-analyzer.png"
+cat > "$snap_root/meta/snap.yaml" <<SNAP
+name: rs-disk-analyzer
+version: "$VERSION"
+summary: Visualize disk usage with a treemap and rings chart
+description: |
+  Cross-platform disk usage analyzer with a folder tree, treemap, and rings chart.
+confinement: classic
+grade: stable
+apps:
+  rs-disk-analyzer:
+    command: bin/rs-disk-analyzer
+SNAP
+snap pack "$snap_root" "$OUTPUT/$NAME.snap"
+
 appimage_work="$STAGING/appimage"
 mkdir -p "$appimage_work"
 linuxdeploy="$STAGING/linuxdeploy-${LINUXDEPLOY_ARCH}.AppImage"

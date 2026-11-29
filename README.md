@@ -15,7 +15,7 @@ Pre-built packages for macOS (Apple Silicon / Intel), Windows and Linux (x86_64 
 
 - **macOS:** a `.dmg` containing `Disk Analyzer.app` and an Applications shortcut (double-click, no Terminal window). It is not notarized: on first launch, right-click → Open.
 - **Windows:** a standalone `rs-disk-analyzer.exe` GUI executable without a console window, plus a zip archive. The archive includes PowerShell scripts to add or remove a File Explorer context-menu action for folders and drives.
-- **Linux:** `.deb`, `.AppImage` and `.flatpak` packages, plus a tarball. The Flatpak requests full filesystem access so scans and file removal work.
+- **Linux:** `.deb`, `.AppImage`, `.snap` and `.flatpak` packages, plus a tarball. The Snap uses classic confinement; install it with `sudo snap install --dangerous --classic <file>.snap`. The Flatpak requests full filesystem access so scans and file removal work.
 
 ## Build
 
