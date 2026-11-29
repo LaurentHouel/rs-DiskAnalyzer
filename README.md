@@ -60,7 +60,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall-context-menu.ps1
 
 ## Releasing
 
-Push a tag such as `v0.2.0`: the *Release* workflow builds every platform and publishes the archives.
+Push a tag such as `v1.0.0`: the *Release* workflow builds every platform and publishes the archives.
 
 ## Adding a language
 
