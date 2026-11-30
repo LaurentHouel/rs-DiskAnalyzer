@@ -101,7 +101,7 @@ apps:
   rs-disk-analyzer:
     command: bin/rs-disk-analyzer
 SNAP
-snap pack "$snap_root" "$OUTPUT/$NAME.snap"
+snap pack --filename "$NAME.snap" "$snap_root" "$OUTPUT"
 
 appimage_work="$STAGING/appimage"
 mkdir -p "$appimage_work"
