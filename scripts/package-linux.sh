@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+trap 'status=$?; printf "::error title=Linux packaging failed::command exited %s: %s\n" "$status" "$BASH_COMMAND"; exit "$status"' ERR
 
 BINARY="${1:?usage: package-linux.sh <binary> <target> <tag> <output-dir>}"
 TARGET="${2:?usage: package-linux.sh <binary> <target> <tag> <output-dir>}"
