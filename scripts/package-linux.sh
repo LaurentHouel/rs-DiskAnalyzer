@@ -137,7 +137,8 @@ sed "s/^Icon=rs-disk-analyzer$/Icon=$APP_ID/" \
 cp "$ROOT/assets/icon-256.png" "$flatpak_input/icon.png"
 cp "$ROOT/packaging/flatpak/manifest.yml" "$STAGING/manifest.yml"
 flatpak_repo="$STAGING/flatpak-repo"
-flatpak-builder --force-clean --repo="$flatpak_repo" "$STAGING/flatpak-build" "$STAGING/manifest.yml"
+flatpak-builder --force-clean --default-branch=stable --repo="$flatpak_repo" \
+  "$STAGING/flatpak-build" "$STAGING/manifest.yml"
 flatpak build-bundle \
   --arch="$FLATPAK_ARCH" \
   --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \
