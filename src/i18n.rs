@@ -301,10 +301,10 @@ pub fn tr(lang: Lang, key: Key) -> &'static str {
             "Mit",
         ],
         MadeBy => [
-            "by lowlowell",
-            "par lowlowell",
-            "por lowlowell",
-            "gemacht von lowlowell",
+            "(and IA 🙂) by lowlowell",
+            "(et IA 🙂) par lowlowell",
+            "(y IA 🙂) por lowlowell",
+            "(und KI 🙂) gemacht von lowlowell",
         ],
         GithubTip => [
             "Open the project on GitHub",
