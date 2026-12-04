@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 cap-std = "4.0.3"
 dirs = "7.0.0"
-eframe = { version = "0.37.0", features = ["persistence"] }
+eframe = { version = "0.38.0", features = ["persistence"] }
 egui = "0.37"
 rayon = "1.12.0"
 rfd = "0.18.0"
