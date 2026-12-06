@@ -42,7 +42,7 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
         with:
-          key: ${{ matrix.target }}
+          key: ${{ matrix.target }}-${{ matrix.os }}
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Package
