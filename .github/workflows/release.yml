@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
           - os: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
@@ -42,7 +42,7 @@ jobs:
           targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
         with:
-          key: ${{ matrix.target }}
+          key: ${{ matrix.target }}-${{ matrix.os }}
       - name: Build
         run: cargo build --release --locked --target ${{ matrix.target }}
       - name: Package
@@ -66,6 +66,18 @@ jobs:
               "$GITHUB_WORKSPACE/target/${{ matrix.target }}/release/rs-disk-analyzer" \
               "${{ matrix.target }}" "${{ github.ref_name }}" "$GITHUB_WORKSPACE/dist"
           fi
+      - name: Verify Debian 13 package
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          docker run --rm -v "$GITHUB_WORKSPACE/dist:/packages:ro" debian:13 \
+            sh -ec '
+              apt-get update
+              apt-get install -y "/packages/$1"
+              ldd -r /usr/bin/rs-disk-analyzer > /tmp/ldd-output
+              cat /tmp/ldd-output
+              ! grep -E "not found|undefined symbol" /tmp/ldd-output
+            ' sh "rs-disk-analyzer-${GITHUB_REF_NAME}-${{ matrix.target }}.deb"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
